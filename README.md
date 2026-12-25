@@ -1,14 +1,17 @@
-# Gourav Music — Android APK (v2.0.0)
+# Gourav Music — Android App (v3.0.0)
 
-Official Android app for **Gourav Music** (`https://aura-music.crazygouravdata.workers.dev`).
+Official Android APK for **Gourav Music**, controlled live from the website Admin Panel.
 
-## Direct Download
-- **[Download GouravMusic.apk (v2.0.0)](https://aura-music.crazygouravdata.workers.dev/download/GauravMusic.apk)**
-- **[GitHub Mirror](https://github.com/crazygouravweb/gaurav-music-app/raw/main/GauravMusic.apk)**
+- **Latest Release:** `v3.0.0` (`versionCode: 3`)
+- **Package:** `com.gauravmusic.app`
+- **Website:** https://aura-music.crazygouravdata.workers.dev
+- **Direct APK Download:** https://aura-music.crazygouravdata.workers.dev/download/GouravMusic.apk
+- **Size:** 279,505 bytes (~273 KB)
+- **SHA-256:** `826cd42188322ee6a002831cfc0d8ea0e4a7865d4d867ba772d838db95fb529a`
 
-## What's New in v2.0.0
-- **Renamed to `Gourav Music`** with brand-new glassmorphic `G` vinyl orb logo & futuristic animated splash screen
-- **True Background & Screen-Off Playback:** `MusicService` foreground media service with CPU/Wi-Fi wake locks + `BackgroundWebView` + lock-screen notification controls (**Prev / Pause / Play / Next / Stop**)
-- **Clean App-Only UI:** **Admin Panel** and **API Console** are completely hidden inside the APK (only accessible from the website!). Bottom nav features a sleek 3-tab dock (`Home`, `Search`, `Library`)
-- **Futuristic Mini-Player:** Floating glass player with live top progress hairline & responsive full controls
-- **SHA-256:** `5953bc208e163b9a6a641a77cc742b1d26f9aa94bfd4b078098473678a1248e6`
+## What's New in v3.0.0
+- Pure **audio-only** futuristic mobile player (zero side video box)
+- Fixed **Apple Music–style synced lyrics** for Hindi, Bollywood & English songs
+- Native hardware-backed **`getDeviceId()`** bridge (SHA-256 of `ANDROID_ID`) for admin **Device Ban** & **User Ban** protection
+- Full **background & screen-off playback** with foreground `MediaPlayback` service, wake lock, Wi-Fi lock & persistent notification controls
+- Clean mobile-first UI: **Home**, **Search**, **Library** only (Admin Panel, API Console & APK download links stay website-only)
