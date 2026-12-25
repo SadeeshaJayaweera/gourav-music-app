@@ -1,20 +1,14 @@
-# Gaurav Music — Android APK
+# Gourav Music — Android APK (v2.0.0)
 
-Official Android app for **Gaurav Music** (`https://aura-music.crazygouravdata.workers.dev`).
+Official Android app for **Gourav Music** (`https://aura-music.crazygouravdata.workers.dev`).
 
-## Direct APK Download
-- **[Download GauravMusic.apk](https://github.com/crazygouravweb/gaurav-music-app/raw/main/GauravMusic.apk)**
+## Direct Download
+- **[Download GouravMusic.apk (v2.0.0)](https://aura-music.crazygouravdata.workers.dev/download/GauravMusic.apk)**
+- **[GitHub Mirror](https://github.com/crazygouravweb/gaurav-music-app/raw/main/GauravMusic.apk)**
 
-## App Info
-- **Package:** `com.gauravmusic.app`
-- **Version:** `1.0.0` (min Android 7.0 / API 24, target Android 15 / API 35)
-- **Size:** ~49 KB
-- **SHA-256:** `0fdf448a34befd5a2570e1f563566b20c4bd10b7f12bc43e5251a6e5fa7da986`
-
-## Controlled Live From Your Website
-Every change made inside your **Gaurav Music Admin Panel** reflects instantly inside the Android app with zero rebuild:
-- Website Name & Logo (upload straight from phone gallery inside the APK!)
-- Telegram Channel link & button label
-- Announcement banner
-- Require Sign Up Before Playing toggle
-- User management, music search, full albums & synced lyrics
+## What's New in v2.0.0
+- **Renamed to `Gourav Music`** with brand-new glassmorphic `G` vinyl orb logo & futuristic animated splash screen
+- **True Background & Screen-Off Playback:** `MusicService` foreground media service with CPU/Wi-Fi wake locks + `BackgroundWebView` + lock-screen notification controls (**Prev / Pause / Play / Next / Stop**)
+- **Clean App-Only UI:** **Admin Panel** and **API Console** are completely hidden inside the APK (only accessible from the website!). Bottom nav features a sleek 3-tab dock (`Home`, `Search`, `Library`)
+- **Futuristic Mini-Player:** Floating glass player with live top progress hairline & responsive full controls
+- **SHA-256:** `5953bc208e163b9a6a641a77cc742b1d26f9aa94bfd4b078098473678a1248e6`
