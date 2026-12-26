@@ -1,18 +1,14 @@
-# Gourav Music — Android App (v4.0.0)
+# Gourav Music — Android App (v5.0.0)
 
-Official Android APK for **Gourav Music**, controlled live from the website Admin Panel.
+Official **Gourav Music** APK pointing to the new domain **`https://gourav-music.crazygouravdata.workers.dev`**.
 
-- **Latest Release:** `v4.0.0` (`versionCode: 4`)
-- **Package:** `com.gauravmusic.app`
-- **Website:** https://aura-music.crazygouravdata.workers.dev
-- **Direct APK Download:** https://aura-music.crazygouravdata.workers.dev/download/GouravMusic.apk
-- **Size:** 674,495 bytes (~659 KB)
-- **SHA-256:** `516780a0731192deb1026958cf448fbc92b151bf08c5608139b2a4e78266a822`
+- **Version:** `v5.0.0` (`versionCode: 5`)
+- **Website:** https://gourav-music.crazygouravdata.workers.dev
+- **Direct APK Download:** https://gourav-music.crazygouravdata.workers.dev/download/GouravMusic.apk
 
-## What's New in v4.0.0
-- **Live Launcher Icon & Theme Changer** (`Settings → App Logo`): Switch between **Ember Coral**, **Cyber Violet**, **Emerald Wave**, and **Midnight Obsidian** right inside the app!
-- **Full Device ID Visibility & Auto-Sync**: Shows your real hardware Android ID (`and_...`) in Settings with one-tap Copy & live Admin sync
-- **Listening History** (cloud-synced D1 + offline) & **Like Button** everywhere with Liked Songs view
-- Complete **Obsidian Aurora** futuristic mobile-first redesign (pure audio-only, zero side video box)
-- Full **background & screen-off playback** with foreground service, wake lock & lock-screen controls
-- Clean app mode: **Home**, **Search**, **Library**, **Settings** only (Admin Panel, API Console & APK downloads stay website-only)
+## What's New in v5.0.0
+- **4 Futuristic Anime Girl App Icons** (Switch real home screen icon from Settings!): **Neon Idol** (default), **Sakura Lo-Fi**, **Cyber Aqua**, **Lunar Gold**
+- **New Domain:** `gourav-music.crazygouravdata.workers.dev`
+- **Neo-Tokyo Cyber-Glass Bento Redesign** — completely fresh futuristic UI (pure audio-only!)
+- **New Functions:** Sleep Timer, Playback Speed (0.75×–2×), Sound/EQ Moods (Flat, Bass Boost, Vocal, Nightcore, Lo-Fi Slowed), Custom Playlists (+ Add to Playlist), Focus/Zen Lyrics Mode, Native Android Share Sheet, Rotating Vinyl Halo & Live Mini-Lyrics Ticker
+- Full **background & screen-off playback**, **Device ID**, **History**, and **Likes** synced to D1
