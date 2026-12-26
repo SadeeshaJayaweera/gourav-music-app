@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a bug in Gourav Music (Android APK or Website)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android APK (v12.0.0)
+        - Website (Desktop Chrome / Edge)
+        - Website (Mobile / PWA)
+        - iPhone / Safari
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: false
