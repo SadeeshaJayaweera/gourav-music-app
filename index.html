@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Gourav Music — Liquid Glass Music &amp; Podcast App</title>
+<meta name="description" content="Open-source Liquid Glass music & podcast streaming app for Android & Web with real 8D spatial audio, Audio Lab & Signal Path, live synced lyrics, Recognize Music, and cross-device sync." />
+<meta name="theme-color" content="#060505" />
+<link rel="icon" type="image/png" href="icons/gourav_brand_512.png" />
+<link rel="apple-touch-icon" href="icons/gourav_brand_512.png" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Gourav Music — Liquid Glass Music & Podcast App" />
+<meta property="og:description" content="Stream music & podcasts with 8D spatial audio, Audio Lab & Signal Path, live synced lyrics, Ambience Mixer, and cross-device cloud sync." />
+<meta property="og:url" content="https://crazygouravweb.github.io/gourav-music-app/" />
+<meta property="og:image" content="https://crazygouravweb.github.io/gourav-music-app/icons/gourav_brand_512.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gourav Music — Open-Source Music & Podcast App" />
+<meta name="twitter:description" content="Liquid Glass UI, real 8D audio, Audio Lab & Signal Path, Podcasts, Recognize Music & synced lyrics." />
+<meta name="twitter:image" content="https://crazygouravweb.github.io/gourav-music-app/screenshots/home_desktop_search.png" />
+<style>
+:root{
+  --bg:#050304;
+  --cream:#f7ecce;
+  --ink:#faf6ec;
+  --ink2:#d0c4b8;
+  --muted:#95887d;
+  --acc:#d90b0b;
+  --acc2:#9e0303;
+  --acc-glow:rgba(217,11,11,.42);
+  --orb1:#e01010;
+  --orb2:#8e1f09;
+  --orb3:#4e0826;
+  --glass:linear-gradient(145deg,rgba(255,244,232,.10),rgba(18,10,12,.62));
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(0,0,0,.22);
+  --rim:rgba(255,242,226,.16);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+body{min-height:100vh;background:var(--bg);overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased}
+
+/* Ambient Liquid Glass Orbs */
+.liquid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 18% 8%,#2b0507 0%,#0b0405 46%,#050304 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(84px);opacity:.44;will-change:transform;animation:orbFloat 18s ease-in-out infinite alternate}
+.orb.o1{width:54vw;height:54vw;max-width:600px;max-height:600px;top:-16%;left:-10%;background:radial-gradient(circle,var(--orb1) 0%,transparent 70%)}
+.orb.o2{width:48vw;height:48vw;max-width:520px;max-height:520px;bottom:-14%;right:-10%;background:radial-gradient(circle,var(--orb2) 0%,transparent 70%);animation-delay:-6s;animation-duration:23s}
+.orb.o3{width:40vw;height:40vw;max-width:440px;max-height:440px;top:40%;left:48%;background:radial-gradient(circle,var(--orb3) 0%,transparent 72%);opacity:.34;animation-delay:-11s;animation-duration:26s}
+@keyframes orbFloat{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(28px,-24px,0) scale(1.08)}100%{transform:translate3d(-24px,26px,0) scale(.95)}}
+
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Sticky Liquid Glass Navbar */
+.nav-wrap{position:sticky;top:12px;z-index:50;padding:0 16px;margin-top:12px}
+.nav{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px 10px 16px;border-radius:999px;background:linear-gradient(145deg,rgba(255,244,232,.11),rgba(14,7,9,.72));border:1px solid var(--rim);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:var(--glass-hi),0 18px 44px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font-weight:900;font-size:17px;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,242,226,.22)}
+.brand span b{color:var(--acc)}
+.nlinks{display:flex;align-items:center;gap:18px}
+.nlinks a{color:var(--ink2);text-decoration:none;font-size:13px;font-weight:650;transition:color .16s}
+.nlinks a:hover{color:var(--cream)}
+.ncta{display:flex;align-items:center;gap:8px}
+
+/* Buttons & Pills */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .16s var(--ease),filter .16s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:scale(.95)}
+.btn-acc{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:rgba(255,170,170,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 28px var(--acc-glow)}
+.btn-cream{background:linear-gradient(135deg,#fbf1d9,#edd4a6);color:#0b0506;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 26px rgba(247,236,206,.22)}
+.btn-glass{background:rgba(255,244,232,.08);color:var(--cream);border-color:var(--rim);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-sm{height:36px;padding:0 16px;font-size:12.5px}
+
+/* Hero Section */
+.hero{padding:64px 0 42px;text-align:center}
+.hero-logo{width:92px;height:92px;border-radius:24px;border:1.5px solid rgba(255,242,226,.28);box-shadow:0 18px 50px var(--acc-glow),0 0 0 6px rgba(255,242,226,.05);margin-bottom:22px;animation:floatLogo 4.5s ease-in-out infinite alternate}
+@keyframes floatLogo{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,244,232,.08);border:1px solid var(--rim);color:var(--cream);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;backdrop-filter:blur(16px)}
+.eyebrow-pill i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);display:block}
+h1.htitle{font-size:clamp(34px,6.2vw,68px);font-weight:950;line-height:1.06;letter-spacing:-.035em;color:var(--cream);max-width:860px;margin:0 auto 18px}
+h1.htitle em{font-style:normal;background:linear-gradient(120deg,var(--cream) 10%,var(--acc) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hsub{font-size:clamp(15px,2vw,18.5px);color:var(--ink2);max-width:680px;margin:0 auto 28px}
+.hctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+
+/* Accent Theme Switcher */
+.themes{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto 38px}
+.themes span{font-size:11.5px;color:var(--muted);font-weight:700;margin-right:4px}
+.tdot{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,244,232,.07);border:1px solid rgba(255,242,226,.14);color:var(--cream);font-size:11.5px;font-weight:750;cursor:pointer;transition:all .16s}
+.tdot i{width:11px;height:11px;border-radius:50%;display:block}
+.tdot.on{border-color:var(--cream);background:rgba(255,244,232,.16)}
+
+/* Hero Visual Showcase */
+.hero-stage{position:relative;max-width:980px;margin:0 auto;padding:12px;border-radius:26px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glass-hi),0 36px 90px rgba(0,0,0,.68);backdrop-filter:blur(26px)}
+.hero-desk{width:100%;border-radius:16px;display:block;border:1px solid rgba(255,242,226,.12);cursor:zoom-in}
+.hero-phone{position:absolute;right:-14px;bottom:-22px;width:210px;border-radius:24px;padding:6px;background:linear-gradient(145deg,rgba(255,244,232,.2),rgba(10,5,6,.92));border:1px solid rgba(255,242,226,.28);box-shadow:0 24px 60px rgba(0,0,0,.78);cursor:zoom-in;transition:transform .3s var(--ease)}
+.hero-phone:hover{transform:translateY(-8px) scale(1.03)}
+.hero-phone img{width:100%;border-radius:18px;display:block}
+
+/* Stats Strip */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:62px 0 28px}
+.stat{padding:18px 14px;border-radius:18px;text-align:center;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glass-hi);backdrop-filter:blur(22px)}
+.stat b{display:block;font-size:24px;font-weight:950;color:var(--cream);letter-spacing:-.02em}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:650}
+
+/* Sections */
+section.sec{padding:56px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 32px}
+.sec-eye{font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.sec-head h2{font-size:clamp(26px,4vw,40px);font-weight:950;color:var(--cream);letter-spacing:-.025em;margin-bottom:10px}
+.sec-head p{color:var(--ink2);font-size:15px}
+
+/* Signal Path Preview */
+.sig-card{padding:22px;border-radius:24px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glass-hi),0 22px 60px rgba(0,0,0,.45);backdrop-filter:blur(24px)}
+.sig-flow{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.sig-flow::-webkit-scrollbar{display:none}
+.sig-node{min-width:138px;flex:1;padding:14px 12px;border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 22%,transparent),rgba(20,10,12,.72));border:1px solid color-mix(in srgb,var(--acc) 55%,rgba(255,242,226,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 20px var(--acc-glow)}
+.sig-node small{display:block;font-size:9.5px;font-weight:900;letter-spacing:.1em;color:var(--acc);margin-bottom:4px}
+.sig-node b{display:block;font-size:13.5px;color:var(--cream)}
+.sig-node span{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
+.sig-arr{display:grid;place-items:center;color:var(--acc);font-size:20px;font-weight:900;animation:sigP 1.3s ease-in-out infinite alternate}
+@keyframes sigP{from{opacity:.35;transform:translateX(-2px)}to{opacity:1;transform:translateX(2px)}}
+
+/* Features Grid */
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fcard{padding:20px;border-radius:20px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glass-hi),0 14px 36px rgba(0,0,0,.35);backdrop-filter:blur(22px);transition:transform .2s var(--ease),border-color .2s}
+.fcard:hover{transform:translateY(-4px);border-color:var(--acc)}
+.fico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 36%,transparent),rgba(247,236,206,.1));border:1px solid rgba(255,242,226,.18);margin-bottom:12px}
+.fcard h3{font-size:15.5px;color:var(--cream);font-weight:850;margin-bottom:5px}
+.fcard p{font-size:13px;color:var(--ink2);line-height:1.5}
+
+/* Screenshots Gallery */
+.sg-desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.shot{border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glass-hi),0 18px 46px rgba(0,0,0,.44);cursor:zoom-in;transition:transform .22s var(--ease),border-color .22s}
+.shot:hover{transform:translateY(-4px);border-color:var(--acc)}
+.shot img{width:100%;display:block}
+.shot figcaption{padding:11px 14px;font-size:12.5px;color:var(--cream);font-weight:750;display:flex;justify-content:space-between;align-items:center}
+.shot figcaption span{font-size:11px;color:var(--muted);font-weight:600}
+.sg-mob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:860px;margin:0 auto}
+.mshot{border-radius:24px;padding:8px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glass-hi),0 18px 46px rgba(0,0,0,.48);cursor:zoom-in;transition:transform .22s var(--ease)}
+.mshot:hover{transform:translateY(-6px)}
+.mshot img{width:100%;border-radius:16px;display:block}
+.mshot p{text-align:center;font-size:12px;color:var(--cream);font-weight:750;padding:8px 4px 4px}
+
+/* Download Section */
+.dl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dl-card{padding:24px;border-radius:22px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glass-hi),0 20px 50px rgba(0,0,0,.45);backdrop-filter:blur(24px);display:flex;flex-direction:column;gap:12px}
+.dl-card.featured{border-color:var(--acc);background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 22%,rgba(255,244,232,.08)),rgba(16,8,10,.76));box-shadow:var(--glass-hi),0 20px 60px var(--acc-glow)}
+.dl-card h3{font-size:18px;color:var(--cream);font-weight:900}
+.dl-card p{font-size:13px;color:var(--ink2);flex:1}
+.badge{display:inline-flex;align-items:center;width:fit-content;padding:3px 10px;border-radius:999px;background:rgba(16,229,139,.14);border:1px solid rgba(16,229,139,.4);color:#6ef7a9;font-size:10.5px;font-weight:800}
+.sha{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--muted);word-break:break-all;background:rgba(0,0,0,.35);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,242,226,.08)}
+
+/* Owner / Open Source Banner */
+.owner-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px;border-radius:24px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glass-hi),0 22px 56px rgba(0,0,0,.5);backdrop-filter:blur(24px);margin:24px 0 48px}
+.owner-l{display:flex;align-items:center;gap:16px}
+.owner-l img{width:62px;height:62px;border-radius:16px;border:1px solid rgba(255,242,226,.22)}
+.owner-l h3{font-size:19px;color:var(--cream);font-weight:900}
+.owner-l p{font-size:13px;color:var(--ink2)}
+.owner-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+footer{border-top:1px solid rgba(255,242,226,.09);padding:26px 0 40px;text-align:center;color:var(--muted);font-size:12.5px}
+footer a{color:var(--cream);text-decoration:none;margin:0 10px;font-weight:650}
+footer a:hover{color:var(--acc)}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,3,4,.92);backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:94vw;max-height:90vh;border-radius:16px;border:1px solid var(--rim);box-shadow:0 30px 90px rgba(0,0,0,.85)}
+
+@media (max-width:920px){
+  .nlinks{display:none}
+  .hero-phone{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats .stat:last-child{grid-column:span 2}
+  .fgrid,.sg-desk,.dl-grid{grid-template-columns:1fr}
+  .sg-mob{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sg-mob .mshot:last-child{grid-column:span 2;max-width:260px;margin:0 auto}
+  .hero{padding:42px 0 28px}
+  .owner-card{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){
+  .ncta .btn-glass{display:none}
+  .hctas .btn{width:100%}
+  .sg-mob{grid-template-columns:1fr}
+  .sg-mob .mshot:last-child{grid-column:auto;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="liquid-bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<div class="nav-wrap">
+  <header class="nav">
+    <a href="#" class="brand"><img src="icons/gourav_brand_512.png" alt="Gourav Music"/><span>Gourav <b>Music</b></span></a>
+    <nav class="nlinks">
+      <a href="#features">Features</a>
+      <a href="#lab">Audio Lab</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/crazygouravweb/gourav-music-app" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="ncta">
+      <a class="btn btn-glass btn-sm" href="https://t.me/zeviarosev" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-acc btn-sm" href="https://gourav-music.crazygouravdata.workers.dev" target="_blank" rel="noopener">Get App ↗</a>
+    </div>
+  </header>
+</div>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-logo" src="icons/gourav_brand_512.png" alt="Gourav Music Flame Logo"/>
+    <div class="eyebrow-pill"><i></i> Open Source · Liquid Glass · v13.0</div>
+    <h1 class="htitle">Music, Reimagined in <em>Liquid Glass.</em></h1>
+    <p class="hsub">An open-source music &amp; podcast streaming app for Android &amp; Web — packed with real 8D spatial audio, a live 6-node Audio Lab &amp; Signal Path, synced floating lyrics, Recognize Music, and cross-device cloud sync.</p>
+    <div class="hctas">
+      <a class="btn btn-acc" href="https://gourav-music.crazygouravdata.workers.dev" target="_blank" rel="noopener">▶ Get App / Open Main Site</a>
+      <a class="btn btn-cream" href="https://gourav-music.crazygouravdata.workers.dev/download/GouravMusic.apk" download="GouravMusic.apk">⬇ Download Android APK</a>
+      <a class="btn btn-glass" href="https://t.me/zeviarosev" target="_blank" rel="noopener">💬 Owner Telegram</a>
+    </div>
+    <div class="themes" aria-label="Accent Theme Switcher">
+      <span>Live Theme:</span>
+      <button class="tdot on" data-th="crimson"><i style="background:#d90b0b"></i>Crimson</button>
+      <button class="tdot" data-th="violet"><i style="background:#9b5cff"></i>Violet</button>
+      <button class="tdot" data-th="cyan"><i style="background:#00c8ff"></i>Ocean</button>
+      <button class="tdot" data-th="emerald"><i style="background:#10e58b"></i>Emerald</button>
+      <button class="tdot" data-th="amber"><i style="background:#ffb020"></i>Amber</button>
+    </div>
+
+    <div class="hero-stage">
+      <img class="hero-desk" src="screenshots/home_desktop_search.png" alt="Gourav Music Desktop Home & Live Search" data-zoom/>
+      <div class="hero-phone" data-zoom="screenshots/home_mobile.png">
+        <img src="screenshots/home_mobile.png" alt="Gourav Music Mobile Liquid Glass Home"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><b>8D HRTF</b><span>Spatial Orbit Audio</span></div>
+    <div class="stat"><b>6-Node</b><span>Live Signal Path</span></div>
+    <div class="stat"><b>5 Themes</b><span>Liquid Glass Accents</span></div>
+    <div class="stat"><b>440 KB</b><span>Native Android APK</span></div>
+    <div class="stat"><b>MIT</b><span>Open Source License</span></div>
+  </div>
+
+  <!-- AUDIO LAB SIGNAL PATH -->
+  <section class="sec" id="lab">
+    <div class="sec-head">
+      <div class="sec-eye">Studio DSP</div>
+      <h2>Audio Lab &amp; Live Signal Path</h2>
+      <p>Visualize and shape every stage of your audio chain in real time — from source input to 5-band EQ, stereo balance, 8D HRTF orbit, master limiter, and hardware Android DSP.</p>
+    </div>
+    <div class="sig-card">
+      <div class="sig-flow">
+        <div class="sig-node"><small>01 · INPUT</small><b>Pure Audio</b><span>Music &amp; Podcast MP3</span></div>
+        <div class="sig-arr">›</div>
+        <div class="sig-node"><small>02 · DSP EQ</small><b>5-Band EQ</b><span>60Hz – 14kHz + Presets</span></div>
+        <div class="sig-arr">›</div>
+        <div class="sig-node"><small>03 · STEREO</small><b>Balance Pan</b><span>L ↔ Center ↔ R</span></div>
+        <div class="sig-arr">›</div>
+        <div class="sig-node"><small>04 · SPATIAL</small><b>8D HRTF</b><span>Speed &amp; Width Orbit</span></div>
+        <div class="sig-arr">›</div>
+        <div class="sig-node"><small>05 · MASTER</small><b>Limiter</b><span>−6 dB Peak Guard</span></div>
+        <div class="sig-arr">›</div>
+        <div class="sig-node"><small>06 · OUTPUT</small><b>48.0 kHz</b><span>HW BassBoost &amp; Audio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sec" id="features">
+    <div class="sec-head">
+      <div class="sec-eye">Packed with Power</div>
+      <h2>Everything a Modern Music App Needs</h2>
+      <p>Built cleanly for mobile phones, laptops, and desktops with zero clutter and smooth 60fps Liquid Glass animations.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fcard"><div class="fico">🎧</div><h3>Real 8D Spatial Audio</h3><p>Toggle true 8D spatial tracks &amp; HRTF 360° headphone orbit with adjustable speed and room width inside Audio Lab.</p></div>
+      <div class="fcard"><div class="fico">📝</div><h3>Live Synced &amp; Floating Lyrics</h3><p>Time-synced LRC scrolling, tap-to-seek, ±0.5s sync offset, shareable Lyric Story Card PNGs, native Android overlay &amp; PC Document PiP.</p></div>
+      <div class="fcard"><div class="fico">🎙</div><h3>Recognize Music Radar</h3><p>Identify songs using live voice/lyrics matching (Hinglish, Hindi &amp; English), quick lyric chips, and ranked artwork results.</p></div>
+      <div class="fcard"><div class="fico">📻</div><h3>Full Podcasts Hub</h3><p>Browse Trending India, Motivation, Horror, Tech &amp; AI, Comedy, Business &amp; Spiritual shows with episodes and −15s / +30s skips.</p></div>
+      <div class="fcard"><div class="fico">🌧</div><h3>Focus &amp; Ambience Mixer</h3><p>Layer synthesized Rain, Ocean Waves, Fireplace, and Deep Focus calm beneath your music with zero extra downloads.</p></div>
+      <div class="fcard"><div class="fico">🔁</div><h3>A-B Loop &amp; Smart Controls</h3><p>Loop your favorite chorus (<code>Set A → Set B</code>), adjust speed (<code>0.5×–2×</code>), set Sleep Timer (or End of Song), and build queues with Smart Radio.</p></div>
+      <div class="fcard"><div class="fico">🔔</div><h3>Lock-Screen &amp; Background Alerts</h3><p>Real Android MediaStyle controls (Prev, Play/Pause, Next, Close + album art) and periodic background notifications even when closed.</p></div>
+      <div class="fcard"><div class="fico">☁️</div><h3>Cross-Device Cloud Sync</h3><p>Sign in once to restore Liked Songs, History, Playlists, and the exact song paused at the exact second across any device.</p></div>
+      <div class="fcard"><div class="fico">⚡</div><h3>Native Feel &amp; Smart Back</h3><p>Animated splash, haptics, mobile bottom sheets, swipe gestures, and smart Back stack (<code>moveTaskToBack</code>) that never kills the app.</p></div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="sec" id="screenshots">
+    <div class="sec-head">
+      <div class="sec-eye">Live Visuals</div>
+      <h2>App &amp; Website Screenshots</h2>
+      <p>Tap any screenshot to view full resolution.</p>
+    </div>
+    <div class="sg-desk">
+      <figure class="shot" data-zoom="screenshots/home_desktop_search.png"><img src="screenshots/home_desktop_search.png" alt="Home & Live Search" loading="lazy"/><figcaption>Home &amp; Spotify-Style Search <span>Desktop · 1280×720</span></figcaption></figure>
+      <figure class="shot" data-zoom="screenshots/audio_lab_desktop.png"><img src="screenshots/audio_lab_desktop.png" alt="Audio Lab & Signal Path" loading="lazy"/><figcaption>Audio Lab &amp; 6-Node Signal Path <span>Studio DSP</span></figcaption></figure>
+      <figure class="shot" data-zoom="screenshots/podcasts_desktop.png"><img src="screenshots/podcasts_desktop.png" alt="Podcasts Hub" loading="lazy"/><figcaption>Podcasts Hub <span>Shows &amp; Categories</span></figcaption></figure>
+      <figure class="shot" data-zoom="screenshots/recognize_music.png"><img src="screenshots/recognize_music.png" alt="Recognize Music" loading="lazy"/><figcaption>Recognize Music Radar <span>Voice &amp; Lyrics Match</span></figcaption></figure>
+    </div>
+    <div class="sg-mob">
+      <div class="mshot" data-zoom="screenshots/home_mobile.png"><img src="screenshots/home_mobile.png" alt="Mobile Home" loading="lazy"/><p>Liquid Glass Home</p></div>
+      <div class="mshot" data-zoom="screenshots/now_playing_mobile.png"><img src="screenshots/now_playing_mobile.png" alt="Now Playing Stage" loading="lazy"/><p>Now Playing &amp; Visualizer</p></div>
+      <div class="mshot" data-zoom="screenshots/song_options_sheet.png"><img src="screenshots/song_options_sheet.png" alt="Song Options Sheet" loading="lazy"/><p>Native Bottom Sheet</p></div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="sec" id="download">
+    <div class="sec-head">
+      <div class="sec-eye">Get Started</div>
+      <h2>Download Gourav Music</h2>
+      <p>Choose your platform — always served with the latest verified build and zero data loss on updates.</p>
+    </div>
+    <div class="dl-grid">
+      <div class="dl-card featured">
+        <span class="badge">v12.0.0 Latest · 440 KB</span>
+        <h3>Android APK</h3>
+        <p>Full native experience with background &amp; screen-off playback, MediaStyle notification controls, Floating Lyrics overlay, haptics, hardware EQ, and Smart Back stack.</p>
+        <div class="sha">SHA-256: a45f332bd14c134f99c319f7c12607b8b5dc24684e13f139ff2f05945e6f003f</div>
+        <a class="btn btn-acc" href="https://gourav-music.crazygouravdata.workers.dev/download/GouravMusic.apk" download="GouravMusic.apk">⬇ Download APK</a>
+      </div>
+      <div class="dl-card">
+        <span class="badge">UI v13.0 · Instant</span>
+        <h3>Open Main Website</h3>
+        <p>Launch the full Gourav Music web studio instantly on any phone, laptop, or desktop — complete with 16 customizable PC keyboard shortcuts and Admin Panel.</p>
+        <a class="btn btn-cream" href="https://gourav-music.crazygouravdata.workers.dev" target="_blank" rel="noopener">🌐 Open Gourav Music ↗</a>
+      </div>
+      <div class="dl-card">
+        <span class="badge">iOS &amp; PC PWA</span>
+        <h3>iPhone, Mac &amp; Windows</h3>
+        <p>Open the main site in <strong>Safari</strong> (iPhone/iPad → Share → <em>Add to Home Screen</em>) or <strong>Chrome / Edge</strong> (PC → Install icon ⊕) for a standalone app window.</p>
+        <a class="btn btn-glass" href="https://gourav-music.crazygouravdata.workers.dev" target="_blank" rel="noopener">Launch &amp; Install ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE & OWNER -->
+  <div class="owner-card">
+    <div class="owner-l">
+      <img src="icons/gourav_brand_512.png" alt="Gourav Music"/>
+      <div>
+        <h3>Open Source · Built by Gourav</h3>
+        <p>MIT Licensed on GitHub. Join updates, share feedback, report bugs, or contribute Pull Requests!</p>
+      </div>
+    </div>
+    <div class="owner-btns">
+      <a class="btn btn-acc" href="https://t.me/zeviarosev" target="_blank" rel="noopener">💬 Telegram @zeviarosev</a>
+      <a class="btn btn-glass" href="https://github.com/crazygouravweb/gourav-music-app" target="_blank" rel="noopener">★ Star on GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin-bottom:8px">
+      <a href="https://gourav-music.crazygouravdata.workers.dev" target="_blank" rel="noopener">Main App</a>
+      <a href="https://gourav-music.crazygouravdata.workers.dev/download/GouravMusic.apk">Download APK</a>
+      <a href="https://t.me/zeviarosev" target="_blank" rel="noopener">Owner Telegram</a>
+      <a href="https://github.com/crazygouravweb/gourav-music-app" target="_blank" rel="noopener">Source Code</a>
+      <a href="https://github.com/crazygouravweb/gourav-music-app/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </p>
+    <p>© 2026 Gourav Music · Open Source under the MIT License</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img id="lbImg" src="" alt="Screenshot preview"/></div>
+
+<script>
+const THEMES={
+  crimson:{acc:"#d90b0b",acc2:"#9e0303",glow:"rgba(217,11,11,.42)",o1:"#e01010",o2:"#8e1f09",o3:"#4e0826"},
+  violet:{acc:"#9b5cff",acc2:"#5a22c9",glow:"rgba(155,92,255,.42)",o1:"#8b3dff",o2:"#3a1180",o3:"#5e0c5c"},
+  cyan:{acc:"#00c8ff",acc2:"#0072a8",glow:"rgba(0,200,255,.38)",o1:"#00aaff",o2:"#053b6e",o3:"#09545c"},
+  emerald:{acc:"#10e58b",acc2:"#088a52",glow:"rgba(16,229,139,.38)",o1:"#0ccf78",o2:"#074e38",o3:"#0e3c4a"},
+  amber:{acc:"#ffb020",acc2:"#b86400",glow:"rgba(255,176,32,.38)",o1:"#f59e0b",o2:"#7c2d08",o3:"#4a1c08"}
+};
+document.querySelectorAll(".tdot").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const t=THEMES[btn.dataset.th];if(!t)return;
+    const s=document.documentElement.style;
+    s.setProperty("--acc",t.acc);s.setProperty("--acc2",t.acc2);s.setProperty("--acc-glow",t.glow);
+    s.setProperty("--orb1",t.o1);s.setProperty("--orb2",t.o2);s.setProperty("--orb3",t.o3);
+    document.querySelectorAll(".tdot").forEach(x=>x.classList.toggle("on",x===btn));
+  });
+});
+const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg");
+document.querySelectorAll("[data-zoom]").forEach(el=>{
+  el.addEventListener("click",()=>{
+    const src=el.dataset.zoom||el.getAttribute("src")||el.querySelector("img")?.getAttribute("src");
+    if(!src)return;
+    lbImg.src=src;lb.classList.add("open");
+  });
+});
+lb.addEventListener("click",()=>lb.classList.remove("open"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
+</script>
+</body>
+</html>

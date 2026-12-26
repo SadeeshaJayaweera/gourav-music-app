@@ -6,6 +6,7 @@
 
 **Open-source Liquid Glass music & podcast streaming app for Android & Web — featuring real 8D spatial audio, an interactive Audio Lab & Signal Path, live synced lyrics, and seamless cross-device sync.**
 
+[![Live Page](https://img.shields.io/badge/Official%20Page-github.io-d90b0b?style=for-the-badge&logo=githubpages&logoColor=white)](https://crazygouravweb.github.io/gourav-music-app/)
 [![Latest APK](https://img.shields.io/badge/Android%20APK-v12.0.0-d90b0b?style=for-the-badge&logo=android&logoColor=white)](https://gourav-music.crazygouravdata.workers.dev/download/GouravMusic.apk)
 [![Live UI](https://img.shields.io/badge/Live%20UI-v13.0-f7ecce?style=for-the-badge&labelColor=18070a&color=d90b0b)](https://gourav-music.crazygouravdata.workers.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10e58b?style=for-the-badge&labelColor=18070a)](LICENSE)
@@ -13,10 +14,11 @@
 [![Telegram](https://img.shields.io/badge/Owner%20Telegram-%40zeviarosev-0088cc?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/zeviarosev)
 
 <p align="center">
+  <a href="https://crazygouravweb.github.io/gourav-music-app/"><strong>✨ Official Landing Page</strong></a> ·
   <a href="https://gourav-music.crazygouravdata.workers.dev"><strong>🌐 Open Live Web App</strong></a> ·
   <a href="https://gourav-music.crazygouravdata.workers.dev/download/GouravMusic.apk"><strong>📲 Download APK v12.0.0</strong></a> ·
   <a href="https://t.me/zeviarosev"><strong>💬 Contact Owner on Telegram</strong></a> ·
-  <a href="https://github.com/crazygouravweb/gaurav-music-app/issues"><strong>🐞 Report Bug</strong></a> ·
+  <a href="https://github.com/crazygouravweb/gourav-music-app/issues"><strong>🐞 Report Bug</strong></a> ·
   <a href="CONTRIBUTING.md"><strong>🤝 Contribute</strong></a>
 </p>
 
